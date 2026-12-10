@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { ChevronsDownUp, ChevronsUpDown, Plus } from 'lucide-react'
 import { FAQS, FAQ_CATEGORIES } from '../data/faqs'
+import { t } from '../lib/i18n'
 import type { FaqCategory } from '../data/faqs'
 import { PHONES } from '../data/site'
 
@@ -78,12 +79,17 @@ export function Faq({ asPage = false }: { asPage?: boolean }) {
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 lg:px-8">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Heading id="faq-title" className="text-[clamp(2.1rem,4vw,3.25rem)] font-bold leading-[1.05] text-navy-900">
-            Frequently asked questions
+            {t({ en: 'Frequently asked questions', es: 'Preguntas frecuentes' })}
           </Heading>
-          <p className="mt-5 text-lg text-ink-soft">Your transportation questions, answered. Because your care matters.</p>
+          <p className="mt-5 text-lg text-ink-soft">
+            {t({
+              en: 'Your transportation questions, answered. Because your care matters.',
+              es: 'Respuestas a sus preguntas sobre transporte. Porque su atención importa.',
+            })}
+          </p>
           <div className="mt-8 rounded-2xl border border-rule bg-white p-5 shadow-card">
-            <p className="font-bold text-navy-900">Still have a question?</p>
-            <p className="mt-1 text-body text-ink-soft">Our office is happy to help.</p>
+            <p className="font-bold text-navy-900">{t({ en: 'Still have a question?', es: '¿Todavía tiene preguntas?' })}</p>
+            <p className="mt-1 text-body text-ink-soft">{t({ en: 'Our office is happy to help.', es: 'Nuestra oficina con gusto le ayuda.' })}</p>
             <a
               href={PHONES.main.href}
               className="tabular mt-2 inline-flex min-h-11 items-center font-display text-2xl font-semibold text-route-700 underline decoration-route-300 underline-offset-4 hover:text-navy-900"
@@ -95,7 +101,7 @@ export function Faq({ asPage = false }: { asPage?: boolean }) {
 
         <div>
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div role="group" aria-label="Filter questions by topic" className="-mx-1 flex flex-wrap gap-2 px-1">
+            <div role="group" aria-label={t({ en: 'Filter questions by topic', es: 'Filtrar preguntas por tema' })} className="-mx-1 flex flex-wrap gap-2 px-1">
               {FAQ_CATEGORIES.map((c) => {
                 const count = c.id === 'all' ? FAQS.length : FAQS.filter((f) => f.category === c.id).length
                 const active = filter === c.id
@@ -127,12 +133,15 @@ export function Faq({ asPage = false }: { asPage?: boolean }) {
               ) : (
                 <ChevronsUpDown aria-hidden="true" className="size-4" />
               )}
-              {allOpen ? 'Close all' : 'Open all'}
+              {allOpen ? t({ en: 'Close all', es: 'Cerrar todas' }) : t({ en: 'Open all', es: 'Abrir todas' })}
             </button>
           </div>
 
           <p className="sr-only" aria-live="polite">
-            Showing {visible.length} of {FAQS.length} questions
+            {t({
+              en: `Showing ${visible.length} of ${FAQS.length} questions`,
+              es: `Mostrando ${visible.length} de ${FAQS.length} preguntas`,
+            })}
           </p>
 
           <ul className="grid gap-3">

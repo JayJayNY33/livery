@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
 import { PhoneLink } from '../components/PhoneLink'
-import { EMAIL, EMAIL_HREF, EMERGENCY, OWNER_LABEL, OWNER_PHONE } from './site'
+import { t } from '../lib/i18n'
+import { FAQS_ES } from './faqs.es'
+import { Main, Secondary, UrgentInline, UrgentLines } from './faqParts'
+import { EMAIL, EMAIL_HREF } from './site'
 
 /*
  * Source of truth: Fast_Track_Deep_Blue_Interactive_FAQ.html (15 questions).
@@ -13,11 +16,11 @@ import { EMAIL, EMAIL_HREF, EMERGENCY, OWNER_LABEL, OWNER_PHONE } from './site'
 export type FaqCategory = 'services' | 'medicaid' | 'ride' | 'about'
 
 export const FAQ_CATEGORIES: { id: FaqCategory | 'all'; label: string }[] = [
-  { id: 'all', label: 'All questions' },
-  { id: 'services', label: 'Services & areas' },
-  { id: 'medicaid', label: 'Medicaid & scheduling' },
-  { id: 'ride', label: 'Your ride' },
-  { id: 'about', label: 'About & contact' },
+  { id: 'all', label: t({ en: 'All questions', es: 'Todas las preguntas' }) },
+  { id: 'services', label: t({ en: 'Services & areas', es: 'Servicios y zonas' }) },
+  { id: 'medicaid', label: t({ en: 'Medicaid & scheduling', es: 'Medicaid y citas' }) },
+  { id: 'ride', label: t({ en: 'Your ride', es: 'Su viaje' }) },
+  { id: 'about', label: t({ en: 'About & contact', es: 'Nosotros y contacto' }) },
 ]
 
 export type Faq = {
@@ -27,54 +30,7 @@ export type Faq = {
   answer: ReactNode
 }
 
-const Main = () => (
-  <>
-    <strong>Main Office:</strong> <PhoneLink phone="main" />
-  </>
-)
-const Secondary = ({ label = 'Secondary:' }: { label?: string }) => (
-  <>
-    <strong>{label}</strong> <PhoneLink phone="secondary" />
-  </>
-)
-const Owner = () =>
-  OWNER_PHONE && (
-    <>
-      <strong>{OWNER_LABEL}:</strong> <a href={OWNER_PHONE.href}>{OWNER_PHONE.display}</a>
-    </>
-  )
-const Emergency = () => (
-  <>
-    <strong>Medical emergency:</strong> <a href={EMERGENCY.href}>Call {EMERGENCY.display}</a>
-  </>
-)
-/** Owner line and 911, for contact blocks set one per line. */
-const UrgentLines = () => (
-  <>
-    {OWNER_PHONE && (
-      <>
-        <br />
-        <Owner />
-      </>
-    )}
-    <br />
-    <Emergency />
-  </>
-)
-/** Owner line and 911, for contact blocks separated by pipes. */
-const UrgentInline = () => (
-  <>
-    {OWNER_PHONE && (
-      <>
-        {' '}
-        | <Owner />
-      </>
-    )}{' '}
-    | <Emergency />
-  </>
-)
-
-export const FAQS: Faq[] = [
+const FAQS_EN: Faq[] = [
   {
     n: 1,
     category: 'services',
@@ -443,7 +399,7 @@ export const FAQS: Faq[] = [
         <p>
           <Main />
           <br />
-          <Secondary label="Secondary Number:" />
+          <Secondary long />
           <br />
           <strong>Email:</strong> <a href={EMAIL_HREF}>{EMAIL}</a>
           <br />
@@ -454,3 +410,5 @@ export const FAQS: Faq[] = [
     ),
   },
 ]
+
+export const FAQS: Faq[] = t({ en: FAQS_EN, es: FAQS_ES })

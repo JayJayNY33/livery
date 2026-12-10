@@ -1,28 +1,55 @@
+import { t } from '../lib/i18n'
 import { Phone } from 'lucide-react'
 import { PHONES } from '../data/site'
 
-const STEPS = [
-  {
-    title: 'Call Fast Track first',
-    body: 'Call our office to see if we can set up your ride on the date and time you need. Then start the next steps.',
-    action: { phone: PHONES.main, label: 'Call our office' },
-  },
-  {
-    title: 'Arrange your transportation',
-    body: 'Contact MAS at least 3 days before your appointment to arrange an eligible Medicaid trip.',
-    action: { phone: PHONES.mas, label: 'Call MAS' },
-  },
-  {
-    title: 'Request Fast Track',
-    body: 'Ask whether Fast Track Car Service can be assigned as your preferred provider.',
-    action: null,
-  },
-  {
-    title: 'Confirm your ride',
-    body: 'Contact our office to confirm the transportation arrangements, pickup instructions, and special requirements.',
-    action: { phone: PHONES.main, label: 'Call our office' },
-  },
-]
+const CALL_OFFICE = t({ en: 'Call our office', es: 'Llame a nuestra oficina' })
+
+const STEPS = t({
+  en: [
+    {
+      title: 'Call Fast Track first',
+      body: 'Call our office to see if we can set up your ride on the date and time you need. Then start the next steps.',
+      action: { phone: PHONES.main, label: CALL_OFFICE },
+    },
+    {
+      title: 'Arrange your transportation',
+      body: 'Contact MAS at least 3 days before your appointment to arrange an eligible Medicaid trip.',
+      action: { phone: PHONES.mas, label: 'Call MAS' },
+    },
+    {
+      title: 'Request Fast Track',
+      body: 'Ask whether Fast Track Car Service can be assigned as your preferred provider.',
+      action: null,
+    },
+    {
+      title: 'Confirm your ride',
+      body: 'Contact our office to confirm the transportation arrangements, pickup instructions, and special requirements.',
+      action: { phone: PHONES.main, label: CALL_OFFICE },
+    },
+  ],
+  es: [
+    {
+      title: 'Primero, llame a Fast Track',
+      body: 'Llame a nuestra oficina para ver si podemos programar su viaje en la fecha y hora que necesita. Luego siga los próximos pasos.',
+      action: { phone: PHONES.main, label: CALL_OFFICE },
+    },
+    {
+      title: 'Coordine su transporte',
+      body: 'Comuníquese con MAS al menos 3 días antes de su cita para coordinar un viaje elegible de Medicaid.',
+      action: { phone: PHONES.mas, label: 'Llame a MAS' },
+    },
+    {
+      title: 'Pida a Fast Track',
+      body: 'Pregunte si pueden asignar a Fast Track Car Service como su proveedor preferido.',
+      action: null,
+    },
+    {
+      title: 'Confirme su viaje',
+      body: 'Comuníquese con nuestra oficina para confirmar los detalles del transporte, las instrucciones de recogida y cualquier necesidad especial.',
+      action: { phone: PHONES.main, label: CALL_OFFICE },
+    },
+  ],
+})
 
 export function HowItWorks() {
   return (
@@ -36,11 +63,13 @@ export function HowItWorks() {
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <h2 id="how-title" className="text-[clamp(2.1rem,4vw,3.25rem)] font-bold leading-[1.05]">
-              How it works
+              {t({ en: 'How it works', es: 'Cómo funciona' })}
             </h2>
             <p className="mt-5 max-w-xl text-lg text-route-100/85">
-              Start with a quick call to us. Medicaid rides on Long Island are then scheduled through Medical
-              Answering Services (MAS). Here is how to get Fast Track as your provider.
+              {t({
+                en: 'Start with a quick call to us. Medicaid rides on Long Island are then scheduled through Medical Answering Services (MAS). Here is how to get Fast Track as your provider.',
+                es: 'Empiece con una llamada rápida a nosotros. Luego, los viajes de Medicaid en Long Island se programan a través de Medical Answering Services (MAS). Así puede tener a Fast Track como su proveedor.',
+              })}
             </p>
           </div>
           <a
@@ -51,7 +80,7 @@ export function HowItWorks() {
               <Phone aria-hidden="true" className="size-5" />
             </span>
             <span>
-              <span className="block text-small text-route-100/80">MAS scheduling</span>
+              <span className="block text-small text-route-100/80">{t({ en: 'MAS scheduling', es: 'Citas con MAS' })}</span>
               <span className="tabular block font-display text-2xl font-semibold tracking-[-0.01em]">
                 {PHONES.mas.display}
               </span>
@@ -72,7 +101,7 @@ export function HowItWorks() {
                 {i < STEPS.length - 1 && <span className="hidden h-px flex-1 bg-route-300/40 lg:block" />}
               </div>
               <h3 className="pt-2.5 text-title font-semibold lg:pt-0">
-                <span className="sr-only">Step {i + 1}: </span>
+                <span className="sr-only">{t({ en: 'Step', es: 'Paso' })} {i + 1}: </span>
                 {step.title}
               </h3>
               <p className="mt-2 max-w-[34ch] text-route-100/85">{step.body}</p>
@@ -89,7 +118,10 @@ export function HowItWorks() {
         </ol>
 
         <p className="mt-12 max-w-[52ch] text-body text-route-100/90">
-          Provider selection and transportation are subject to MAS authorization, assignment, and availability.
+          {t({
+            en: 'Provider selection and transportation are subject to MAS authorization, assignment, and availability.',
+            es: 'La selección del proveedor y el transporte dependen de la autorización, asignación y disponibilidad de MAS.',
+          })}
         </p>
 
       </div>

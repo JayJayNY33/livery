@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n'
 import { Phone } from 'lucide-react'
 import { PHONES } from '../data/site'
 
@@ -10,7 +11,7 @@ export function MobileCallBar() {
         className="flex items-center justify-center gap-3 rounded-xl bg-route-600 py-3.5 text-lg font-bold text-white active:bg-route-700"
       >
         <Phone aria-hidden="true" className="size-5" strokeWidth={2.4} />
-        Call <span className="tabular">{PHONES.main.display}</span>
+        {t({ en: 'Call', es: 'Llamar al' })} <span className="tabular">{PHONES.main.display}</span>
       </a>
     </div>
   )

@@ -1,9 +1,60 @@
+import { t } from '../lib/i18n'
 import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { AlertCircle, Mail, Star } from 'lucide-react'
 import { EMAIL } from '../data/site'
 
-const RATING_WORDS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent']
+const RATING_WORDS = t({
+  en: ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'],
+  es: ['', 'Malo', 'Regular', 'Bueno', 'Muy bueno', 'Excelente'],
+})
+
+const TX = t({
+  en: {
+    errName: 'Please enter your first name or initials.',
+    errRating: 'Please choose a star rating.',
+    errText: 'Please write a few words about your ride.',
+    rating: (n: number) => `Rating: ${n} out of 5 (${RATING_WORDS[n]})`,
+    nameToShow: 'Name to show',
+    consentYes: 'I agree that Fast Track may post this review and my name as written above on its website.',
+    consentNo: 'Please do not post this review on the website.',
+    subject: 'My review of Fast Track',
+    title: 'Leave us a review',
+    intro: 'Tell us about your ride. When you press send, your email app opens with your review filled in, addressed to our office.',
+    yourRating: 'Your rating',
+    star: (n: number) => `${n} star${n > 1 ? 's' : ''}`,
+    nameLabel: 'First name or initials',
+    reviewLabel: 'Your review',
+    consent: 'Fast Track may post my review and the name above on this website.',
+    send: 'Send my review',
+    opening: 'Your email app should be opening now.',
+    pressSend: 'Press send there to deliver your review. If nothing opened,',
+    tryAgain: 'try again',
+    orEmail: 'or email us at',
+  },
+  es: {
+    errName: 'Por favor, escriba su nombre o sus iniciales.',
+    errRating: 'Por favor, elija una calificación de estrellas.',
+    errText: 'Por favor, escriba unas palabras sobre su viaje.',
+    rating: (n: number) => `Calificación: ${n} de 5 (${RATING_WORDS[n]})`,
+    nameToShow: 'Nombre a mostrar',
+    consentYes: 'Acepto que Fast Track publique esta reseña y mi nombre, tal como aparece arriba, en su sitio web.',
+    consentNo: 'Por favor, no publiquen esta reseña en el sitio web.',
+    subject: 'Mi reseña de Fast Track',
+    title: 'Déjenos una reseña',
+    intro: 'Cuéntenos sobre su viaje. Al presionar enviar, se abrirá su aplicación de correo con su reseña ya escrita y dirigida a nuestra oficina.',
+    yourRating: 'Su calificación',
+    star: (n: number) => `${n} estrella${n > 1 ? 's' : ''}`,
+    nameLabel: 'Nombre o iniciales',
+    reviewLabel: 'Su reseña',
+    consent: 'Fast Track puede publicar mi reseña y el nombre de arriba en este sitio web.',
+    send: 'Enviar mi reseña',
+    opening: 'Su aplicación de correo debería estar abriéndose.',
+    pressSend: 'Presione enviar allí para mandar su reseña. Si no se abrió nada,',
+    tryAgain: 'intente de nuevo',
+    orEmail: 'o escríbanos a',
+  },
+})
 
 /**
  * Collects a review and hands it to the visitor's email app, addressed to the office.
@@ -22,9 +73,9 @@ export function ReviewForm() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
     const found: Record<string, string> = {}
-    if (!name.trim()) found.name = 'Please enter your first name or initials.'
-    if (!rating) found.rating = 'Please choose a star rating.'
-    if (text.trim().length < 10) found.text = 'Please write a few words about your ride.'
+    if (!name.trim()) found.name = TX.errName
+    if (!rating) found.rating = TX.errRating
+    if (text.trim().length < 10) found.text = TX.errText
     setErrors(found)
     if (Object.keys(found).length) {
       const first = Object.keys(found)[0]
@@ -32,16 +83,14 @@ export function ReviewForm() {
       return
     }
     const body = [
-      `Rating: ${rating} out of 5 (${RATING_WORDS[rating]})`,
+      TX.rating(rating),
       '',
       text.trim(),
       '',
-      `Name to show: ${name.trim()}`,
-      consent
-        ? 'I agree that Fast Track may post this review and my name as written above on its website.'
-        : 'Please do not post this review on the website.',
+      `${TX.nameToShow}: ${name.trim()}`,
+      consent ? TX.consentYes : TX.consentNo,
     ].join('\n')
-    const href = `mailto:${EMAIL}?subject=${encodeURIComponent('My review of Fast Track')}&body=${encodeURIComponent(body)}`
+    const href = `mailto:${EMAIL}?subject=${encodeURIComponent(TX.subject)}&body=${encodeURIComponent(body)}`
     setMailto(href)
     window.location.href = href
     requestAnimationFrame(() => statusRef.current?.focus())
@@ -53,16 +102,15 @@ export function ReviewForm() {
   return (
     <form noValidate onSubmit={onSubmit} className="rounded-3xl bg-white p-6 text-ink shadow-lift sm:p-8" aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="text-2xl font-bold text-navy-900">
-        Leave us a review
+        {TX.title}
       </h2>
       <p className="mt-1.5 text-body text-ink-soft">
-        Tell us about your ride. When you press send, your email app opens with your review filled in, addressed to
-        our office.
+        {TX.intro}
       </p>
 
       <fieldset className="mt-6">
         <legend className="mb-2 font-bold text-navy-900">
-          Your rating<span aria-hidden="true" className="ml-0.5 text-route-600">*</span>
+          {TX.yourRating}<span aria-hidden="true" className="ml-0.5 text-route-600">*</span>
         </legend>
         <div className="flex flex-wrap items-center gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
@@ -82,7 +130,7 @@ export function ReviewForm() {
                 strokeWidth={1.6}
               />
               <span className="sr-only">
-                {n} star{n > 1 ? 's' : ''}, {RATING_WORDS[n]}
+                {TX.star(n)}, {RATING_WORDS[n]}
               </span>
             </label>
           ))}
@@ -95,7 +143,7 @@ export function ReviewForm() {
 
       <div className="mt-5">
         <label htmlFor={`${id}-name`} className="mb-1.5 block font-bold text-navy-900">
-          First name or initials<span aria-hidden="true" className="ml-0.5 text-route-600">*</span>
+          {TX.nameLabel}<span aria-hidden="true" className="ml-0.5 text-route-600">*</span>
         </label>
         <input
           id={`${id}-name`}
@@ -111,7 +159,7 @@ export function ReviewForm() {
 
       <div className="mt-5">
         <label htmlFor={`${id}-text`} className="mb-1.5 block font-bold text-navy-900">
-          Your review<span aria-hidden="true" className="ml-0.5 text-route-600">*</span>
+          {TX.reviewLabel}<span aria-hidden="true" className="ml-0.5 text-route-600">*</span>
         </label>
         <textarea
           id={`${id}-text`}
@@ -132,25 +180,24 @@ export function ReviewForm() {
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-1 size-5 shrink-0 accent-route-600"
         />
-        Fast Track may post my review and the name above on this website.
+        {TX.consent}
       </label>
 
       <button
         type="submit"
         className="mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-route-600 px-6 py-4 text-lg font-bold text-white transition-colors hover:bg-route-700 sm:w-auto"
       >
-        <Mail aria-hidden="true" className="size-5" /> Send my review
+        <Mail aria-hidden="true" className="size-5" /> {TX.send}
       </button>
 
       <div ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
         {mailto && (
           <p className="mt-5 rounded-2xl bg-paper-deep p-5 text-navy-900">
-            <strong>Your email app should be opening now.</strong> Press send there to deliver your review. If nothing
-            opened,{' '}
+            <strong>{TX.opening}</strong> {TX.pressSend}{' '}
             <a href={mailto} className="font-bold text-route-700 underline">
-              try again
+              {TX.tryAgain}
             </a>{' '}
-            or email us at{' '}
+            {TX.orEmail}{' '}
             <a href={`mailto:${EMAIL}`} className="break-all font-bold text-route-700 underline">
               {EMAIL}
             </a>

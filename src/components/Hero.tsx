@@ -1,3 +1,4 @@
+import { localPath, t } from '../lib/i18n'
 import { ArrowDown, ArrowRight, MessageSquarePlus, Phone } from 'lucide-react'
 import { PHONES } from '../data/site'
 
@@ -12,11 +13,16 @@ export function Hero() {
             id="hero-title"
             className="order-1 text-[clamp(2.6rem,5.6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em]"
           >
-            Reliable Transportation.{' '}
-            <span className="text-route-300">Courteous Drivers. Comfortable Rides.</span>
+            {t({ en: 'Reliable Transportation.', es: 'Transporte confiable.' })}{' '}
+            <span className="text-route-300">
+              {t({ en: 'Courteous Drivers. Comfortable Rides.', es: 'Choferes amables. Viajes cómodos.' })}
+            </span>
           </h1>
           <p className="order-3 mt-6 max-w-[34rem] text-title-sm leading-relaxed text-route-100/90 sm:text-lead">
-            Rides to doctor visits, dialysis, and therapy across Long Island, with a team that cares about every client.
+            {t({
+              en: 'Rides to doctor visits, dialysis, and therapy across Long Island, with a team that cares about every client.',
+              es: 'Viajes a citas médicas, diálisis y terapia en todo Long Island, con un equipo que se preocupa por cada cliente.',
+            })}
           </p>
 
           <div className="order-4 mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -26,7 +32,7 @@ export function Hero() {
             >
               <Phone aria-hidden="true" className="size-5" strokeWidth={2.4} />
               <span>
-                Call Us Today
+                {t({ en: 'Call Us Today', es: 'Llámenos hoy' })}
                 <span className="tabular ml-2 font-normal text-route-100">{PHONES.main.display}</span>
               </span>
             </a>
@@ -34,7 +40,7 @@ export function Hero() {
               href="#services"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 px-6 py-4 text-lg font-bold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/5"
             >
-              Explore Our Services
+              {t({ en: 'Explore Our Services', es: 'Ver nuestros servicios' })}
               <ArrowDown aria-hidden="true" className="size-5" />
             </a>
           </div>
@@ -43,18 +49,18 @@ export function Hero() {
             href="#how-it-works"
             className="order-5 mt-5 inline-flex min-h-11 items-center gap-2 self-start font-bold text-route-100 underline decoration-route-300/50 underline-offset-4 hover:text-white"
           >
-            Using Medicaid? See how it works
+            {t({ en: 'Using Medicaid? See how it works', es: '¿Tiene Medicaid? Vea cómo funciona' })}
             <ArrowDown aria-hidden="true" className="size-4" />
           </a>
         </div>
 
         <div className="relative mx-auto flex w-full max-w-[34rem] flex-col justify-center lg:max-w-none">
           <a
-            href="/reviews#write"
+            href={localPath('/reviews#write')}
             className="group mb-5 inline-flex items-center gap-3 self-start rounded-2xl border-2 border-white/70 px-6 py-4 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold leading-none tracking-[-0.02em] text-white transition-colors duration-200 hover:border-white hover:bg-white/10 lg:self-end"
           >
             <MessageSquarePlus aria-hidden="true" className="size-8 shrink-0 text-route-300" strokeWidth={2} />
-            Leave us a review
+            {t({ en: 'Leave us a review', es: 'Déjenos una reseña' })}
             <ArrowRight aria-hidden="true" className="size-7 shrink-0 text-route-300 transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
           </a>
           <div className="relative overflow-hidden rounded-[1.25rem] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.7)] ring-1 ring-white/10">
@@ -64,7 +70,10 @@ export function Hero() {
               sizes="(min-width: 1024px) 40vw, 92vw"
               width={1280}
               height={1010}
-              alt="A helper holds a passenger's hands to steady them as they step out of a car"
+              alt={t({
+                en: "A helper holds a passenger's hands to steady them as they step out of a car",
+                es: 'Una persona sostiene las manos de un pasajero para ayudarle a bajar del auto',
+              })}
               className="aspect-[5/4] w-full object-cover"
               {...{ fetchpriority: "high" }}
             />
